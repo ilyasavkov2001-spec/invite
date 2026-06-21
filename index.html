@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Приглашение ❤️</title>
+    <style>
+        /* Отключаем скролл */
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(145deg, #2b1b2e, #1a111a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            box-shadow: inset 0 0 200px rgba(255, 100, 150, 0.2);
+            overflow: hidden;
+        }
+
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 200, 200, 0.15);
+            border-radius: 48px;
+            padding: 40px 30px 50px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-icon {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 10px;
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); text-shadow: 0 0 40px #ff3366; }
+            100% { transform: scale(1); }
+        }
+
+        .title {
+            color: #fff4f0;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .sub-text {
+            color: #d9b8c4;
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            align-items: center;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 22px 10px;
+            background: linear-gradient(135deg, #ff4d6d, #ff1a4f);
+            border: none;
+            border-radius: 100px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(255, 26, 79, 0.4);
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ff6b81, #ff3366);
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 26, 79, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.94);
+            box-shadow: 0 4px 15px rgba(255, 26, 79, 0.2);
+        }
+
+        .btn-no {
+            padding: 12px 30px;
+            background: #4a3a45;
+            border: none;
+            border-radius: 50px;
+            color: #b0a0aa;
+            font-size: 20px;
+            font-family: 'Georgia', serif;
+            cursor: default;
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            z-index: 999;
+            user-select: none;
+            pointer-events: auto;
+        }
+
+        .btn-no:hover {
+            background: #5a4a55;
+            color: #ccc;
+        }
+
+        /* Блок выбора даты */
+        .date-picker {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .date-picker .pick-title {
+            color: #fff4f0;
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* ========== УВЕЛИЧЕННОЕ ПОЛЕ ДАТЫ ========== */
+        .date-picker input[type="date"] {
+            width: 100%;
+            padding: 20px 16px;          /* больше вертикальный отступ */
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            color: #fff;
+            font-size: 22px;             /* крупнее шрифт */
+            font-family: 'Georgia', serif;
+            text-align: center;
+            outline: none;
+            transition: border 0.2s ease;
+            cursor: pointer;             /* показывает, что поле кликабельно */
+            min-height: 70px;            /* удобно для пальца */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .date-picker input[type="date"]:focus {
+            border-color: #ff4d6d;
+        }
+
+        .date-picker input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* Блок выбора активности */
+        .activities {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .activities .pick-title {
+            color: #fff4f0;
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .activity-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .activity-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 13px;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            gap: 4px;
+            padding: 10px;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .activity-btn .emoji {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .activity-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+            border-color: #ff4d6d;
+        }
+
+        .activity-btn:active {
+            transform: scale(0.94);
+        }
+
+        .activity-btn.active {
+            background: rgba(255, 77, 109, 0.3);
+            border-color: #ff4d6d;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+        }
+
+        /* Финальное сообщение */
+        .final-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .final-message .big-heart {
+            font-size: 80px;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .final-message .message {
+            color: #fff4f0;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .final-message .sub-message {
+            color: #d9b8c4;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        /* Тост */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 77, 109, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 10px 30px rgba(255, 26, 79, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.hide {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .heart-icon {
+                font-size: 60px;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .btn-primary {
+                font-size: 24px;
+                padding: 18px 10px;
+            }
+            .btn-no {
+                font-size: 18px;
+                padding: 10px 24px;
+            }
+            .date-picker .pick-title {
+                font-size: 22px;
+            }
+            .date-picker input[type="date"] {
+                font-size: 20px;
+                padding: 18px 14px;
+                min-height: 60px;
+            }
+            .activities .pick-title {
+                font-size: 22px;
+            }
+            .activity-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 12px;
+            }
+            .activity-btn .emoji {
+                font-size: 28px;
+            }
+            .final-message .message {
+                font-size: 24px;
+            }
+            .toast {
+                font-size: 17px;
+                padding: 14px 20px;
+                top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <span class="heart-icon">💖</span>
+    <h1 class="title">Ты мне очень нравишься</h1>
+    <p class="sub-text">Я хочу пригласить тебя...</p>
+
+    <div class="buttons-wrapper" id="buttonsWrapper">
+        <button class="btn-primary btn-yes" id="btnYes">Согласна? 💕</button>
+    </div>
+
+    <div class="date-picker" id="datePicker">
+        <span class="pick-title">📅 Выбери день</span>
+        <input type="date" id="dateInput">
+        <button class="btn-primary btn-confirm" id="confirmDateBtn">Подтвердить</button>
+    </div>
+
+    <div class="activities" id="activitiesBlock">
+        <span class="pick-title">Чем займёмся?</span>
+        <div class="activity-buttons">
+            <button class="activity-btn" data-activity="поедим вкусняшек">
+                <span class="emoji">🍽️</span> Еда
+            </button>
+            <button class="activity-btn" data-activity="погуляем в парке">
+                <span class="emoji">🌳</span> Парк
+            </button>
+            <button class="activity-btn" data-activity="отправимся в путь">
+                <span class="emoji">🚗</span> Путешествие
+            </button>
+            <button class="activity-btn" data-activity="погуляем по городу">
+                <span class="emoji">🏙️</span> Город
+            </button>
+        </div>
+        <button class="btn-primary btn-final-confirm" id="finalConfirmBtn">Договорились! 💫</button>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+        <div class="big-heart">💖</div>
+        <div class="message" id="finalDateMessage">Отлично! Жду тебя 🗓️</div>
+        <div class="sub-message">Ты — самая лучшая ❤️</div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    (function() {
+        // ===== Telegram =====
+        const CHAT_ID = '673095201';
+        const BOT_TOKEN = '8980856311:AAELtJIM7sYaTMCsMn_4hanLufO0j8Twyc4';
+
+        function sendToTelegram(message, callback) {
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Ошибка сервера');
+                return response.json();
+            })
+            .then(data => {
+                if (data.ok) {
+                    showToast('✅ Отправлено в Telegram!');
+                    if (callback) callback(null, data);
+                } else {
+                    throw new Error(data.description || 'Неизвестная ошибка');
+                }
+            })
+            .catch(err => {
+                showToast('❌ Ошибка отправки: ' + err.message);
+                if (callback) callback(err);
+            });
+        }
+        // ====================
+
+        const btnYes = document.getElementById('btnYes');
+        const buttonsWrapper = document.getElementById('buttonsWrapper');
+        const datePicker = document.getElementById('datePicker');
+        const dateInput = document.getElementById('dateInput');
+        const confirmBtn = document.getElementById('confirmDateBtn');
+        const activitiesBlock = document.getElementById('activitiesBlock');
+        const activityBtns = document.querySelectorAll('.activity-btn');
+        const finalConfirmBtn = document.getElementById('finalConfirmBtn');
+        const finalMessage = document.getElementById('finalMessage');
+        const finalDateMessage = document.getElementById('finalDateMessage');
+        const toast = document.getElementById('toast');
+
+        function showToast(message, duration = 2000) {
+            toast.textContent = message;
+            toast.classList.remove('hide', 'show');
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+            }, duration);
+        }
+
+        // Ограничение даты
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        let selectedDate = null;
+
+        // ===== УДОБНЫЙ КЛИК ПО ПОЛЮ ДАТЫ =====
+        // При клике на заголовок «Выбери день» открываем календарь
+        document.querySelector('.date-picker .pick-title').addEventListener('click', function() {
+            dateInput.showPicker ? dateInput.showPicker() : dateInput.click();
+        });
+
+        // Кнопка "Нет"
+        const noBtn = document.createElement('button');
+        noBtn.className = 'btn-no';
+        noBtn.textContent = 'Нет';
+        noBtn.id = 'btnNo';
+        document.body.appendChild(noBtn);
+
+        function positionNoButton() {
+            const yesRect = btnYes.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth || 100;
+            const btnHeight = noBtn.offsetHeight || 50;
+            const gap = 20;
+
+            const left = yesRect.left + (yesRect.width - btnWidth) / 2;
+            const top = yesRect.bottom + gap;
+            const maxY = window.innerHeight - btnHeight - 10;
+            const finalTop = Math.min(top, maxY);
+
+            noBtn.style.left = left + 'px';
+            noBtn.style.top = finalTop + 'px';
+        }
+
+        setTimeout(positionNoButton, 50);
+        window.addEventListener('resize', positionNoButton);
+
+        function flyAway() {
+            if (noBtn.classList.contains('hidden')) return;
+
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const padding = 10;
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+            const minX = padding;
+            const minY = padding;
+
+            if (maxX < minX || maxY < minY) {
+                noBtn.style.left = '50%';
+                noBtn.style.top = '50%';
+                noBtn.style.transform = 'translate(-50%, -50%)';
+                return;
+            }
+
+            const newX = Math.random() * (maxX - minX) + minX;
+            const newY = Math.random() * (maxY - minY) + minY;
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            noBtn.style.transform = '';
+        }
+
+        noBtn.addEventListener('mouseenter', flyAway);
+
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+        noBtn.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+        btnYes.addEventListener('click', function() {
+            buttonsWrapper.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            datePicker.style.display = 'flex';
+        });
+
+        confirmBtn.addEventListener('click', function() {
+            const dateValue = dateInput.value;
+            if (!dateValue) {
+                showToast('Пожалуйста, выбери дату!');
+                return;
+            }
+
+            const parts = dateValue.split('-');
+            const year = parts[0];
+            const month = parts[1];
+            const day = parts[2];
+            const dateObj = new Date(year, month - 1, day);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            selectedDate = dateObj.toLocaleDateString('ru-RU', options);
+
+            datePicker.style.display = 'none';
+            activitiesBlock.style.display = 'flex';
+        });
+
+        activityBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        finalConfirmBtn.addEventListener('click', function() {
+            const selectedBtns = document.querySelectorAll('.activity-btn.active');
+            if (selectedBtns.length === 0) {
+                showToast('Выбери хотя бы одно занятие!');
+                return;
+            }
+
+            const activities = [];
+            selectedBtns.forEach(function(btn) {
+                activities.push(btn.getAttribute('data-activity'));
+            });
+
+            let activityText = '';
+            if (activities.length === 1) {
+                activityText = activities[0];
+            } else if (activities.length === 2) {
+                activityText = activities[0] + ' и ' + activities[1];
+            } else {
+                const last = activities.pop();
+                activityText = activities.join(', ') + ' и ' + last;
+            }
+
+            const finalText = `Отлично! Жду тебя ${selectedDate}! Договорились: ${activityText}.`;
+            finalDateMessage.textContent = finalText;
+            activitiesBlock.style.display = 'none';
+            finalMessage.style.display = 'flex';
+
+            // Отправка в Telegram
+            const tgMessage = `🎉 <b>Новое приглашение!</b>\n\n📅 <b>Дата:</b> ${selectedDate}\n🎯 <b>Занятия:</b> ${activityText}`;
+            sendToTelegram(tgMessage);
+        });
+
+        window.addEventListener('resize', function() {
+            if (!noBtn.classList.contains('hidden')) {
+                const rect = noBtn.getBoundingClientRect();
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                const padding = 10;
+                const maxX = window.innerWidth - btnWidth - padding;
+                const maxY = window.innerHeight - btnHeight - padding;
+                const minX = padding;
+                const minY = padding;
+
+                let newLeft = parseFloat(noBtn.style.left) || rect.left;
+                let newTop = parseFloat(noBtn.style.top) || rect.top;
+
+                newLeft = Math.min(Math.max(newLeft, minX), maxX);
+                newTop = Math.min(Math.max(newTop, minY), maxY);
+
+                if (newLeft !== parseFloat(noBtn.style.left) || newTop !== parseFloat(noBtn.style.top)) {
+                    noBtn.style.left = newLeft + 'px';
+                    noBtn.style.top = newTop + 'px';
+                }
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
